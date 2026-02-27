@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Emergency Support | Fin Trip</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(to right,#ff512f,#dd2476);
+    color:white;
+}
+
+/* NAVBAR */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:Arial, sans-serif;
+}
+
+header{
+  background:#0a2540;
+  color:white;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 40px;
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.logo img{
+  width:60px;
+  height:60px;
+  border-radius:5px;
+}
+
+.logo h1{
+  font-size:28px;
+  color:white;
+}
+
+nav ul{
+  display:flex;
+  list-style:none;
+  gap:25px;
+}
+
+nav ul li a{
+  text-decoration:none;
+  color:white;
+  font-weight:bold;
+  transition:0.3s;
+}
+
+nav ul li a:hover{
+  color:#ff6600;
+}
+
+/* ===== MOBILE MENU ===== */
+
+.menu-toggle{
+  display:none;
+  font-size:28px;
+  cursor:pointer;
+}
+
+/* Responsive */
+
+@media(max-width:900px){
+
+  nav ul{
+    position:absolute;
+    top:90px;
+    right:0;
+    background:#0a2540;
+    flex-direction:column;
+    width:220px;
+    padding:20px;
+    display:none;
+  }
+
+  nav ul.active{
+    display:flex;
+  }
+
+  .menu-toggle{
+    display:block;
+  }
+}
+
+
+
+.logo {
+    color: white;
+    font-size: 34px;
+    font-weight: bold;
+    font-family: Arial, Helvetica, sans-serif;
+    margin-right: auto;
+}
+nav a:hover{
+    color:#ff6600;
+}
+
+
+
+/* SECTION */
+
+.section{
+    text-align:center;
+    padding:40px 20px;
+}
+
+/* BOX */
+
+.box{
+    background:white;
+    color:black;
+    width:400px;
+    margin:auto;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.3);
+}
+
+.box h2{
+    color:#ff512f;
+}
+
+button{
+    background:#ff512f;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    margin:10px;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#cc4125;
+}
+
+.location{
+    margin-top:15px;
+    font-weight:bold;
+    color:green;
+}
+
+/* MAP */
+
+#map{
+    width:100%;
+    height:300px;
+    margin-top:20px;
+    border-radius:10px;
+}
+
+/* FOOTER */
+
+footer{
+    background:#0a2540;
+    padding:15px;
+    text-align:center;
+    margin-top:40px;
+}
+
+</style>
+
+<script>
+  
+  
+
+let map;
+
+function getLocation(){
+
+if(navigator.geolocation){
+
+navigator.geolocation.getCurrentPosition(showPosition);
+
+}else{
+
+alert("Location not supported");
+
+}
+
+}
+
+function showPosition(position){
+
+let lat = position.coords.latitude;
+let lon = position.coords.longitude;
+
+document.getElementById("location").innerHTML =
+"Location detected ✅ <br> Latitude: "
++ lat + "<br> Longitude: " + lon;
+
+// Show map
+
+let mapUrl = "https://maps.google.com/maps?q="+lat+","+lon+"&z=15&output=embed";
+
+document.getElementById("map").innerHTML =
+'<iframe width="100%" height="300" src="'+mapUrl+'"></iframe>';
+
+}
+
+function requestCar(){
+
+alert("Emergency car requested! 🚗 Driver is on the way.");
+
+}
+
+function callEmergency(){
+
+alert("Calling Fin Trip Emergency Support... 📞");
+
+}
+
+</script>
+
+</header>
+
+<body>
+   <script>
+function toggleMenu(){
+  document.getElementById("nav-links").classList.toggle("active");
+}
+</script>
+
+<!-- NAVBAR -->
+ <header>
+
+    
+<img src="public/img.jpeg" alt="Fin Trip Logo" width="120">
+
+<div class="logo">Fin Trip</div>
+
+<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+<nav>
+  <ul id="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="destination.html">Destinations</a></li>
+    <li><a href="tickets.html">Tickets</a></li>
+    <li><a href="facilities.html">Facilities</a></li>
+    <li><a href="emergency.html">Emergency</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="payment.html">Payment</a></li>
+  </ul>
+</nav>
+
+</header>
+ 
+
+
+
+<!-- SECTION -->
+
+<section class="section">
+
+<h1>Emergency Travel Support</h1>
+
+<p>We provide instant emergency transport at your exact location.</p>
+
+<div class="box">
+
+<h2>Emergency Car Service</h2>
+
+<p>Detect your location and request car instantly.</p>
+
+<button onclick="getLocation()">
+Detect My Location
+</button>
+
+<br>
+
+<button onclick="requestCar()">
+Request Emergency Car
+</button>
+
+<br>
+
+<button onclick="callEmergency()">
+Call Support
+</button>
+
+<div class="location" id="location"></div>
+
+<div id="map"></div>
+
+</div>
+
+</section>
+
+
+<footer>
+
+© 2026 Fin Trip | Emergency Support Available 24/7
+
+</footer>
+
+</body>
+</html>
